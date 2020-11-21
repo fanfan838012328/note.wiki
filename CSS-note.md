@@ -1,4 +1,5 @@
 ## 目录
+### part 1
 - [CSS简介](#css简介)
   - [语法规范](#语法规范)
   - [代码风格](#代码风格)
@@ -10,6 +11,7 @@
 - [CSS字体属性](#css字体属性)
 - [CSS 文本属性](#css-文本属性)
 - [CSS引入方式](#css引入方式)
+### part2
 - [Emmet 语法](#emmet-语法)
   - [Emmet语法快速生成HTML标签](#emmet语法快速生成html标签)
   - [Emmet 语法快速生成Css样式](#emmet-语法快速生成css样式)
@@ -25,6 +27,13 @@
   - [行内元素](#行内元素)
   - [行内块元素](#行内块元素)
   - [元素显示模式的转换](#元素显示模式的转换)
+- [CSS 背景](#css-背景)
+### part3
+- [CSS 的三大特性](#css-的三大特性)
+  - [层叠性](#层叠性)
+  - [继承性](#继承性)
+  - [优先级](#优先级)
+    - [权重的叠加](#权重的叠加)
 ## CSS简介
 ### 语法规范
 ```html
@@ -328,4 +337,147 @@ display: inline;
 /* 转换为行内块元素之后可以改变跨度和高度 */
 display: inline-block;
 ```
+
+#### 单行文字垂直居中的原理
+将文字的行高等于盒子的高度,就能实现在盒子中垂直居中
+
+## CSS 背景
+> 背景颜色和背景图片及其 平铺
+```css
+/* color 不更改时,默认为透明 */
+background-color: #000fff;
+/* 插入背景图片,必须要有url地址 */
+background-image: url(../bilibili.png);
+/* repeat 改变背景是否平铺方式,默认为平铺背景,还有以x轴平铺 和以y轴平铺 ,一般为no-repeat*/
+background-repeat: no-repeat;
+```
+> 背景图片的位置
+```css
+/* 1.position 改变背景在盒子中的位置,可以使用两个方位名词,两个不论顺序,并且只写一个时,另一个为默认 */
+background-position:bottom left;
+/* 2.position还可以使用精确单位,第一个是x轴,第二个是y轴 */
+/* 当只有一个精确单位时 ,默认单位为px,默认为x轴,y轴默认为居中 */
+background-position:20px 10px;
+/* 3.position 还可以使用混合单位,第一个依然是x轴,第二个为y轴 */
+background-position: left bottom;
+```
+方位名词有这几个:`center`,`left`,`right`,`bottom`,`top`
+
+> 背景图片的固定
+```css
+/* background-attachment有两种方式,一种是scroll,跟随页面滚动,还有一种fixed,固定在页面上 */
+background-attachment: scroll;
+background-attachment: fixed;
+```
+> 背景属性的混合写法
+```css
+ /* background的混合属性写法 */
+/* 顺序为: 颜色 背景图片 平铺 页面固定 页面位置 */
+background: white url(../2.jpg) no-repeat fixed center top ;
+```
+> 背景色半透明的使用    
+> `background: rgba(0, 0, 0, 0.5)`,后面必须要有四个值,最后一个`alpha`是透明度        
+
+
+## CSS 的三大特性
+### 层叠性
+> 相同的选择器设置相同的样式时,会发生冲突,层叠性会覆盖其中一个样式
+```css
+/* 层叠新的原则是就近原则,最后设置的样式保留 */
+/* 层叠性只对冲突的样式实行,不冲突的样式不实行,会保留 */
+p {
+    color: red;
+    font-size: 30px;
+}
+/* 使用此样式 */
+p {
+    color: pink;
+    font-size: 20px;
+}
+```
+
+### 继承性
+> 继承性是指子级标签会继承父级标签的某些样式    
+> 继承性可以帮助节省很多CSS代码
+
+```css
+/* 关于文字的属性大都可以继承,例如color,font-,text-,line-开头的属性都可以继承 */
+color: red;
+font-size: 20px;
+text-indent: 2em;
+line-height: 40px;
+font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+/* 对于父级元素的高宽等属性并不会继承 */
+height: 20px;
+width: 500px;
+```
+关于行高继承的一些特殊:
+```css
+div {
+    /* 其中关于行高的继承有些特殊 */
+    /* font: 20px/1.5这种样式的设置是指行高为当前元素字体大小的1.5倍 */
+    /* 行高为30px */
+    font: 20px/1.5 "Microsoft YaHei"
+}
+li {
+    /* 行高为22.5px */
+    font-size: 15px;
+}
+```
+
+### 优先级
+```css
+* {
+    /* 样式后面加上!important 的优先级为无穷大 */
+    font: 20px/1.5 Arial !important;
+}
+div {
+    /* 继承和*的优先级都是0,但是继承比*还低 */
+    font: 30px/2 "Microsoft YaHei";
+}
+span {
+    /* 标签选择器的优先级为1 */
+    font: 35px/1.2 'Microsoft YaHei';
+}
+.span {
+    /* 类选择器的优先级为10 */
+    font: 30px/2 "Microsoft YaHei";
+    color: red;
+}
+#test {
+    /* id选择器的优先级为100 */
+    font: 30px/2 "Microsoft YaHei";
+    color: yellow;
+}
+```
+
+```html
+...
+<div>
+    <!-- 行内样式表的优先级为1000 -->
+    <span class="span" id="test" style="color:gray;font-size: 40px;">我对现实很不满,凭什么他们都有,我没有,我必须要改变这一切,以上都是放屁</s>
+</div>
+```
+注意点:
+1. 继承的优先级始终为0,是不被重视的
+2. 优先级是多个选择器选择了同一个标签才产生的
+
+> 关于链接标签不指定就默认为蓝色下划线的原因,因为浏览器在解析时单独给a标签添加了属性`a {color:blue;text-decoration:underline}`
+
+
+优先级表格:   
+|        选择器        |    权重     |
+| :------------------: | :---------: |
+|     `*`或者继承      | `(0,0,0,0)` |
+|   元素(标签)选择器   | `(0,0,0,1)` |
+|    类(伪类)选择器    | `(0,0,1,0)` |
+|      id 选择器       | `(0,1,0,0)` |
+| 行内选择器`style=""` | `(1,0,0,0)` |
+|     `!important`     |   无穷大    |
+>在比较优先级是一位一位的比较,从左边比较起
+#### 权重的叠加
+对于复合选择器权重的计算,就是使用权重的叠加来完成
+注意点:
+1. 权重不能进位,即使100个元素选择器也不如一个类选择器,因为是按从左到右比较的
+2. 继承的权重为0
 
